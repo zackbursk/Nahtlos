@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nahtlos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: #0a0a0a;
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero-text {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textShimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes textShimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.3), 0 0 60px rgba(244, 114, 182, 0.2);
+            border-color: rgba(167, 139, 250, 0.5);
+        }
+        
+        .btn-glow {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .track-item {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .track-item:hover {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.1) 0%, rgba(244, 114, 182, 0.05) 100%);
+            border-color: rgba(167, 139, 250, 0.3);
+            transform: translateX(4px);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.1) 0%, rgba(244, 114, 182, 0.05) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(167, 139, 250, 0.2);
+        }
+        
+        .floating-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(0, 50px) scale(0.9); }
+            75% { transform: translate(-50px, -25px) scale(1.05); }
+        }
+        
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            80%, 100% { transform: scale(1.3); opacity: 0; }
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.2) 0%, rgba(244, 114, 182, 0.1) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.3);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(167, 139, 250, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #f093fb 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white relative">
+    <!-- Floating Orbs Background -->
+    <div class="floating-orb w-96 h-96 bg-purple-600 top-0 left-0" style="animation-delay: 0s;"></div>
+    <div class="floating-orb w-80 h-80 bg-pink-600 top-1/2 right-0" style="animation-delay: -5s;"></div>
+    <div class="floating-orb w-64 h-64 bg-blue-600 bottom-0 left-1/3" style="animation-delay: -10s;"></div>
+    
+    <div class="container mx-auto px-6 py-8 max-w-7xl relative z-10">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8">
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                        <span class="text-xl">🎵</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl pulse-ring"></div>
+                </div>
+                <div class="text-2xl font-bold tracking-tight bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Nahtlos</div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    id="spotifyLoginBtn"
+                    onclick="spotifyLogin()"
+                    class="text-sm text-gray-400 hover:text-white transition-colors relative group"
+                >
+                    <span class="relative z-10">Connect Spotify</span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-20 rounded-lg transition-opacity"></div>
+                </button>
+                <button
+                    id="spotifyLogoutBtn"
+                    onclick="spotifyLogout()"
+                    class="hidden text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                    Disconnect
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Hero & Input -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Hero Section -->
+                <div class="glass-card rounded-2xl p-8">
+                    <h1 class="hero-text font-bold mb-4">
+                        Music that actually flows.
+                    </h1>
+                    <p class="text-lg text-gray-400 mb-6 font-light">
+                        AI-powered sequencing based on BPM, key, and energy for perfect transitions.
+                    </p>
+                    
+                    <!-- Input -->
+                    <div class="space-y-4">
+                        <div class="flex gap-3">
+                            <input
+                                type="text"
+                                id="artistInput"
+                                placeholder="Enter artist name..."
+                                class="flex-1 bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white placeholder-gray-500 focus:outline-none input-glow transition-all text-base backdrop-blur-sm"
+                            />
+                            <button
+                                onclick="generatePlaylist()"
+                                class="px-6 py-3 btn-glow text-white rounded-xl font-semibold text-base"
+                            >
+                                Generate
+                            </button>
+                        </div>
+                        
+                        <!-- Natural Language Prompt -->
+                        <div class="relative">
+                            <input
+                                type="text"
+                                id="promptInput"
+                                placeholder="Or describe: 'Start slow, build energy, end cinematic'"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white placeholder-gray-500 focus:outline-none input-glow transition-all text-sm backdrop-blur-sm"
+                            />
+                            <button
+                                onclick="generateFromPrompt()"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-purple-600 hover:bg-purple-700 rounded-lg text-xs text-white transition-colors"
+                            >
+                                Generate
+                            </button>
+                        </div>
+                        
+                        <!-- Playlist Mode Selector -->
+                        <div class="flex gap-2 flex-wrap">
+                            <button onclick="setPlaylistMode('smoothest_transitions')" class="mode-btn px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs text-gray-300 transition-all" data-mode="smoothest_transitions">Smooth</button>
+                            <button onclick="setPlaylistMode('hype_build')" class="mode-btn px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs text-gray-300 transition-all" data-mode="hype_build">Hype</button>
+                            <button onclick="setPlaylistMode('chill_comedown')" class="mode-btn px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs text-gray-300 transition-all" data-mode="chill_comedown">Chill</button>
+                            <button onclick="setPlaylistMode('workout_flow')" class="mode-btn px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs text-gray-300 transition-all" data-mode="workout_flow">Workout</button>
+                            <button onclick="setPlaylistMode('sad_to_happy')" class="mode-btn px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs text-gray-300 transition-all" data-mode="sad_to_happy">Story</button>
+                            <button onclick="setPlaylistMode('club_dj_set')" class="mode-btn px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs text-gray-300 transition-all" data-mode="club_dj_set">Club</button>
+                            <button onclick="setPlaylistMode('deep_cuts')" class="mode-btn px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs text-gray-300 transition-all" data-mode="deep_cuts">Deep</button>
+                            <button onclick="setPlaylistMode('no_skips')" class="mode-btn px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs text-gray-300 transition-all" data-mode="no_skips">No Skips</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="sidebarResults" class="hidden">
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="stat-card rounded-xl p-4 text-center">
+                            <p class="text-3xl font-bold mb-1 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent" id="trackCount">0</p>
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Tracks</p>
+                        </div>
+                        <div class="stat-card rounded-xl p-4 text-center">
+                            <p class="text-3xl font-bold mb-1 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent" id="avgBPM">0</p>
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Avg BPM</p>
+                        </div>
+                        <div class="stat-card rounded-xl p-4 text-center">
+                            <p class="text-3xl font-bold mb-1 bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent" id="avgScore">0%</p>
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Score</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-xs text-gray-500 mb-3 uppercase tracking-wider">Transition Flow</h3>
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-pink-600/20 rounded-xl blur-xl"></div>
+                            <canvas id="transitionCanvas" class="w-full h-32 rounded-xl bg-white/5 backdrop-blur-sm relative z-10"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playlist -->
+                <div id="playlistResults" class="hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xs text-gray-500 uppercase tracking-wider">Optimized Playlist</h3>
+                        <div class="flex gap-2">
+                            <button
+                                onclick="exportToSpotify()"
+                                class="flex items-center gap-2 px-3 py-1.5 bg-green-600 hover:bg-green-700 rounded-lg transition-colors text-xs"
+                            >
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2-.299.421-1.02.599-1.559.3zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                                </svg>
+                                Export
+                            </button>
+                            <button
+                                onclick="exportToAppleMusic()"
+                                class="flex items-center gap-2 px-3 py-1.5 bg-red-600 hover:bg-red-700 rounded-lg transition-colors text-xs"
+                            >
+                                <span>🍎</span>
+                                Apple
+                            </button>
+                        </div>
+                    </div>
+                    <div id="playlist" class="space-y-1 max-h-96 overflow-y-auto pr-2"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: Features & Info -->
+            <div class="space-y-6">
+                <!-- How It Works -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-lg font-bold text-white mb-4">How It Works</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-purple-600/20 flex items-center justify-center flex-shrink-0">
+                                <span class="text-sm font-bold step-number">1</span>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">Pick artist or vibe</h3>
+                                <p class="text-xs text-gray-400">Start with your favorites</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-600/20 flex items-center justify-center flex-shrink-0">
+                                <span class="text-sm font-bold step-number">2</span>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">We analyze music</h3>
+                                <p class="text-xs text-gray-400">BPM, key, energy, structure</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-pink-600/20 flex items-center justify-center flex-shrink-0">
+                                <span class="text-sm font-bold step-number">3</span>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">Get seamless set</h3>
+                                <p class="text-xs text-gray-400">Songs ordered for flow</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-lg font-bold text-white mb-4">Why Nahtlos</h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="feature-icon rounded-xl p-3 text-center">
+                            <div class="text-2xl mb-1">🎧</div>
+                            <p class="text-xs text-gray-300">Key-aware</p>
+                        </div>
+                        <div class="feature-icon rounded-xl p-3 text-center">
+                            <div class="text-2xl mb-1">⚡</div>
+                            <p class="text-xs text-gray-300">Energy flow</p>
+                        </div>
+                        <div class="feature-icon rounded-xl p-3 text-center">
+                            <div class="text-2xl mb-1">🔁</div>
+                            <p class="text-xs text-gray-300">DJ-style</p>
+                        </div>
+                        <div class="feature-icon rounded-xl p-3 text-center">
+                            <div class="text-2xl mb-1">🧠</div>
+                            <p class="text-xs text-gray-300">Explainable</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-lg font-bold text-white mb-4">Example</h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="flex-1 text-white">Passionfruit</div>
+                            <div class="text-purple-400">→</div>
+                            <div class="flex-1 text-white">God's Plan</div>
+                        </div>
+                        <div class="pl-2 border-l-2 border-green-500 space-y-0.5">
+                            <p class="text-green-400 text-xs">+ Same key (8A → 8A)</p>
+                            <p class="text-green-400 text-xs">+ BPM +2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="glass-card rounded-2xl p-6 text-center">
+                    <h2 class="text-lg font-bold text-white mb-2">Stop shuffling.</h2>
+                    <p class="text-gray-400 text-sm mb-3">Start flowing with Nahtlos.</p>
+                    <button
+                        onclick="document.getElementById('artistInput').focus()"
+                        class="w-full px-4 py-2 btn-glow text-white rounded-lg font-semibold text-sm"
+                    >
+                        Create Your First Set
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error -->
+        <div id="error" class="hidden max-w-2xl mb-8">
+            <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-4 backdrop-blur-sm">
+                <p class="text-red-400" id="errorMessage"></p>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="hidden max-w-2xl mb-8">
+            <div class="text-center py-12">
+                <div class="w-12 h-12 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin mx-auto mb-4"></div>
+                <p class="text-gray-400">Analyzing tracks...</p>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="sidebarResults" class="hidden mb-8">
+            <div class="grid grid-cols-3 gap-6 mb-12">
+                <div class="stat-card rounded-2xl p-6 text-center">
+                    <p class="text-5xl font-bold mb-2 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent" id="trackCount">0</p>
+                    <p class="text-gray-500 text-sm uppercase tracking-wider">Tracks</p>
+                </div>
+                <div class="stat-card rounded-2xl p-6 text-center">
+                    <p class="text-5xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent" id="avgBPM">0</p>
+                    <p class="text-gray-500 text-sm uppercase tracking-wider">Avg BPM</p>
+                </div>
+                <div class="stat-card rounded-2xl p-6 text-center">
+                    <p class="text-5xl font-bold mb-2 bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent" id="avgScore">0%</p>
+                    <p class="text-gray-500 text-sm uppercase tracking-wider">Score</p>
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <h3 class="text-sm text-gray-500 mb-4 uppercase tracking-wider">Transition Flow</h3>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-pink-600/20 rounded-xl blur-xl"></div>
+                    <canvas id="transitionCanvas" class="w-full h-48 rounded-xl bg-white/5 backdrop-blur-sm relative z-10"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playlist -->
+        <div id="playlistResults" class="hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-sm text-gray-500 uppercase tracking-wider">Optimized Playlist</h3>
+                <div class="flex gap-3">
+                    <button
+                        onclick="exportToSpotify()"
+                        class="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 rounded-lg transition-colors text-sm"
+                    >
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                        </svg>
+                        Export to Spotify
+                    </button>
+                    <button
+                        onclick="exportToAppleMusic()"
+                        class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg transition-colors text-sm"
+                    >
+                        <span>🍎</span>
+                        Export to Apple Music
+                    </button>
+                </div>
+            </div>
+            <div id="playlist" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <script>
+        // Spotify OAuth Configuration
+        const SPOTIFY_CONFIG = {
+            clientId: '69e844fa4d0d4dd9b2e86f57798b7d08',
+            redirectUri: window.location.origin + '/api/auth/spotify/callback',
+            scopes: 'user-read-private user-read-email user-top-read playlist-read-private user-library-read playlist-modify-public playlist-modify-private',
+            authUrl: 'https://accounts.spotify.com/authorize'
+        };
+
+        let accessToken = null;
+        let isAuthenticated = false;
+
+        // Check for authentication on page load
+        window.addEventListener('load', () => {
+            checkAuthStatus();
+            checkUrlParams();
+        });
+
+        function checkUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const authStatus = urlParams.get('auth');
+            const error = urlParams.get('error');
+
+            if (authStatus === 'success') {
+                // Clear URL parameters
+                window.history.replaceState({}, document.title, window.location.pathname);
+                checkAuthStatus();
+            }
+
+            if (error) {
+                showError(`Authentication ${error === 'access_denied' ? 'was denied' : 'failed'}`);
+            }
+        }
+
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/auth/status');
+                const data = await response.json();
+                isAuthenticated = data.authenticated;
+                accessToken = data.accessToken;
+                updateAuthUI();
+            } catch (error) {
+                console.log('Auth check failed, using demo mode');
+                isAuthenticated = false;
+                accessToken = null;
+                updateAuthUI();
+            }
+        }
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('spotifyLoginBtn');
+            const logoutBtn = document.getElementById('spotifyLogoutBtn');
+
+            if (isAuthenticated) {
+                loginBtn.classList.add('hidden');
+                logoutBtn.classList.remove('hidden');
+            } else {
+                loginBtn.classList.remove('hidden');
+                logoutBtn.classList.add('hidden');
+            }
+        }
+
+        function spotifyLogin() {
+            // Use backend OAuth flow to ensure consistent scopes
+            window.location.href = '/api/auth/login';
+        }
+
+        async function spotifyLogout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                isAuthenticated = false;
+                updateAuthUI();
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        function generateRandomString(length) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        // Demo data and functionality
+        const KEY_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+        
+        function getKeyString(key, mode) {
+            if (key < 0 || key > 11) return 'Unknown';
+            const keyName = KEY_NAMES[key];
+            const modeName = mode === 1 ? 'Major' : 'Minor';
+            return `${keyName} ${modeName}`;
+        }
+
+        function getDemoTracks(artistName) {
+            // Demo tracks with audio features
+            return [
+                {
+                    id: '1',
+                    name: `${artistName} - Track 1`,
+                    artist: artistName,
+                    album: 'Demo Album',
+                    duration_ms: 240000,
+                    audio_features: {
+                        tempo: 120,
+                        key: 0,
+                        mode: 1,
+                        energy: 0.8,
+                        danceability: 0.7,
+                        valence: 0.6,
+                        acousticness: 0.2
+                    }
+                },
+                {
+                    id: '2',
+                    name: `${artistName} - Track 2`,
+                    artist: artistName,
+                    album: 'Demo Album',
+                    duration_ms: 210000,
+                    audio_features: {
+                        tempo: 125,
+                        key: 5,
+                        mode: 1,
+                        energy: 0.7,
+                        danceability: 0.8,
+                        valence: 0.7,
+                        acousticness: 0.3
+                    }
+                },
+                {
+                    id: '3',
+                    name: `${artistName} - Track 3`,
+                    artist: artistName,
+                    album: 'Demo Album',
+                    duration_ms: 195000,
+                    audio_features: {
+                        tempo: 118,
+                        key: 7,
+                        mode: 0,
+                        energy: 0.6,
+                        danceability: 0.6,
+                        valence: 0.4,
+                        acousticness: 0.4
+                    }
+                },
+                {
+                    id: '4',
+                    name: `${artistName} - Track 4`,
+                    artist: artistName,
+                    album: 'Demo Album',
+                    duration_ms: 225000,
+                    audio_features: {
+                        tempo: 122,
+                        key: 2,
+                        mode: 1,
+                        energy: 0.9,
+                        danceability: 0.75,
+                        valence: 0.8,
+                        acousticness: 0.1
+                    }
+                },
+                {
+                    id: '5',
+                    name: `${artistName} - Track 5`,
+                    artist: artistName,
+                    album: 'Demo Album',
+                    duration_ms: 260000,
+                    audio_features: {
+                        tempo: 115,
+                        key: 9,
+                        mode: 0,
+                        energy: 0.5,
+                        danceability: 0.65,
+                        valence: 0.3,
+                        acousticness: 0.5
+                    }
+                }
+            ];
+        }
+
+        // Camelot Wheel mapping for harmonic mixing
+        // Format: { key: [camelotNumber, letter] } where letter A = minor, B = major
+        function getCamelotKey(key, mode) {
+            const camelotMap = {
+                0: { 0: '1A', 1: '1B' },  // C
+                1: { 0: '2A', 1: '2B' },  // C#/Db
+                2: { 0: '3A', 1: '3B' },  // D
+                3: { 0: '4A', 1: '4B' },  // D#/Eb
+                4: { 0: '5A', 1: '5B' },  // E
+                5: { 0: '6A', 1: '6B' },  // F
+                6: { 0: '7A', 1: '7B' },  // F#/Gb
+                7: { 0: '8A', 1: '8B' },  // G
+                8: { 0: '9A', 1: '9B' },  // G#/Ab
+                9: { 0: '10A', 1: '10B' }, // A
+                10: { 0: '11A', 1: '11B' }, // A#/Bb
+                11: { 0: '12A', 1: '12B' }  // B
+            };
+            return camelotMap[key][mode];
+        }
+
+        function getCamelotCompatibility(camelot1, camelot2) {
+            const num1 = parseInt(camelot1);
+            const num2 = parseInt(camelot2);
+            const letter1 = camelot1.slice(-1);
+            const letter2 = camelot2.slice(-1);
+
+            // Same key (perfect match)
+            if (camelot1 === camelot2) return 1.0;
+
+            // Energy boost (same number, different letter)
+            if (num1 === num2 && letter1 !== letter2) return 0.95;
+
+            // Harmonic mix (adjacent numbers, same letter)
+            const diff = Math.abs(num1 - num2);
+            if (diff === 1 && letter1 === letter2) return 0.9;
+            if (diff === 11 && letter1 === letter2) return 0.9; // 12A to 1A
+
+            // Energy change (adjacent numbers, different letter)
+            if (diff === 1 && letter1 !== letter2) return 0.85;
+            if (diff === 11 && letter1 !== letter2) return 0.85;
+
+            // Two steps away (still workable)
+            if (diff === 2 && letter1 === letter2) return 0.7;
+            if (diff === 10 && letter1 === letter2) return 0.7;
+
+            // Less compatible
+            return 0.4;
+        }
+
+        function calculateTransitionScore(track1, track2, position, totalTracks) {
+            const features1 = track1.audio_features;
+            const features2 = track2.audio_features;
+            
+            // Get mode-specific weights
+            const modeWeights = {
+                smoothest_transitions: { key: 0.4, bpm: 0.3, energy: 0.1, loudness: 0.1, mood: 0.05, intro_outro: 0.05 },
+                hype_build: { key: 0.2, bpm: 0.2, energy: 0.4, loudness: 0.1, mood: 0.05, intro_outro: 0.05 },
+                chill_comedown: { key: 0.3, bpm: 0.2, energy: 0.3, loudness: 0.1, mood: 0.05, intro_outro: 0.05 },
+                workout_flow: { key: 0.2, bpm: 0.4, energy: 0.2, loudness: 0.1, mood: 0.05, intro_outro: 0.05 },
+                sad_to_happy: { key: 0.2, bpm: 0.2, energy: 0.2, loudness: 0.1, mood: 0.2, intro_outro: 0.1 },
+                club_dj_set: { key: 0.35, bpm: 0.35, energy: 0.1, loudness: 0.1, mood: 0.05, intro_outro: 0.05 },
+                deep_cuts: { key: 0.3, bpm: 0.2, energy: 0.2, loudness: 0.1, mood: 0.1, intro_outro: 0.1 },
+                no_skips: { key: 0.2, bpm: 0.2, energy: 0.2, loudness: 0.1, mood: 0.1, intro_outro: 0.1 }
+            };
+            
+            const weights = modeWeights[currentMode] || modeWeights.smoothest_transitions;
+            
+            // Camelot wheel harmonic compatibility
+            const camelot1 = getCamelotKey(features1.key, features1.mode);
+            const camelot2 = getCamelotKey(features2.key, features2.mode);
+            const harmonicScore = getCamelotCompatibility(camelot1, camelot2);
+            
+            // BPM compatibility
+            const bpmDiff = Math.abs(features1.tempo - features2.tempo);
+            const bpmScore = Math.max(0, 1 - (bpmDiff / 10));
+            
+            // Energy flow based on mode
+            let energyScore;
+            if (currentMode === 'hype_build') {
+                energyScore = features2.energy > features1.energy ? Math.min(1, 0.8 + (features2.energy - features1.energy) * 0.5) : 0.5;
+            } else if (currentMode === 'chill_comedown') {
+                energyScore = features2.energy < features1.energy ? Math.min(1, 0.8 + (features1.energy - features2.energy) * 0.5) : 0.5;
+            } else {
+                const energyDiff = Math.abs(features1.energy - features2.energy);
+                energyScore = Math.max(0, 1 - energyDiff);
+            }
+            
+            // Loudness similarity
+            const loudness1 = features1.loudness || -10;
+            const loudness2 = features2.loudness || -10;
+            const loudnessDiff = Math.abs(loudness1 - loudness2);
+            const loudnessScore = Math.max(0, 1 - (loudnessDiff / 10));
+            
+            // Mood (valence) compatibility
+            const valenceDiff = Math.abs(features1.valence - features2.valence);
+            let moodScore;
+            if (currentMode === 'sad_to_happy') {
+                moodScore = features2.valence > features1.valence ? Math.min(1, 0.8 + (features2.valence - features1.valence) * 0.5) : 0.5;
+            } else {
+                moodScore = Math.max(0, 1 - (valenceDiff / 0.5));
+            }
+            
+            // Intro/outro compatibility (simplified)
+            const intro_outroScore = 0.8;
+            
+            // Calculate weighted total
+            const totalScore = 
+                harmonicScore * weights.key +
+                bpmScore * weights.bpm +
+                energyScore * weights.energy +
+                loudnessScore * weights.loudness +
+                moodScore * weights.mood +
+                intro_outroScore * weights.intro_outro;
+            
+            console.log('Score calculation:', {
+                harmonicScore,
+                bpmScore,
+                energyScore,
+                loudnessScore,
+                moodScore,
+                intro_outroScore,
+                weights,
+                totalScore
+            });
+            
+            // Ensure score is between 0 and 1
+            const clampedScore = Math.max(0, Math.min(1, totalScore));
+            
+            // Generate explanation
+            const explanation = generateExplanation(track1, track2, {
+                harmonicScore,
+                bpmScore,
+                energyScore,
+                moodScore,
+                mode: currentMode
+            });
+            
+            return {
+                score: clampedScore,
+                harmonic: camelot1 + ' → ' + camelot2,
+                explanation: explanation
+            };
+        }
+        
+        function generateExplanation(track1, track2, scores) {
+            const parts = [];
+            
+            if (scores.harmonicScore > 0.8) {
+                parts.push('perfect harmonic match');
+            } else if (scores.harmonicScore > 0.6) {
+                parts.push('compatible keys');
+            }
+            
+            if (scores.bpmScore > 0.8) {
+                parts.push('BPM alignment');
+            }
+            
+            if (scores.mode === 'hype_build' && scores.energyScore > 0.7) {
+                parts.push('energy build');
+            } else if (scores.mode === 'chill_comedown' && scores.energyScore > 0.7) {
+                parts.push('energy drop');
+            } else if (scores.mode === 'sad_to_happy' && scores.moodScore > 0.7) {
+                parts.push('mood uplift');
+            }
+            
+            return parts.length > 0 ? parts.join(', ') : 'selected for flow';
+        }
+
+        function optimizePlaylist(tracks) {
+            if (tracks.length < 2) return { tracks, totalScore: 0, avgScore: 0, transitions: [] };
+            
+            // For larger playlists, use a greedy algorithm with smart starting point
+            // For smaller playlists, try multiple starting points
+            const maxStartingPoints = tracks.length > 20 ? 3 : Math.min(tracks.length, 5);
+            
+            let bestPlaylist = null;
+            let bestTotalScore = -Infinity;
+            let bestTransitions = [];
+
+            // Try starting with different tracks to find best flow
+            for (let startIdx = 0; startIdx < maxStartingPoints; startIdx++) {
+                const optimized = [tracks[startIdx]];
+                const remaining = [...tracks];
+                remaining.splice(startIdx, 1);
+                const transitions = [];
+                let totalScore = 0;
+                
+                for (let i = 0; i < tracks.length - 1; i++) {
+                    const lastTrack = optimized[optimized.length - 1];
+                    let bestTrack = remaining[0];
+                    let bestScoreResult = { score: -1, harmonic: '', explanation: '' };
+                    
+                    for (const track of remaining) {
+                        const scoreResult = calculateTransitionScore(lastTrack, track, i, tracks.length);
+                        if (scoreResult.score > bestScoreResult.score) {
+                            bestScoreResult = scoreResult;
+                            bestTrack = track;
+                        }
+                    }
+                    
+                    transitions.push({
+                        from: lastTrack.name,
+                        to: bestTrack.name,
+                        score: bestScoreResult.score,
+                        harmonic: bestScoreResult.harmonic,
+                        explanation: bestScoreResult.explanation
+                    });
+                    
+                    totalScore += bestScoreResult.score;
+                    optimized.push(bestTrack);
+                    remaining.splice(remaining.indexOf(bestTrack), 1);
+                }
+
+                if (totalScore > bestTotalScore) {
+                    bestTotalScore = totalScore;
+                    bestPlaylist = optimized;
+                    bestTransitions = transitions;
+                }
+            }
+
+            // Fallback: if no playlist was found, use the first one
+            if (!bestPlaylist) {
+                bestPlaylist = [tracks[0]];
+                const remaining = [...tracks];
+                remaining.splice(0, 1);
+                const transitions = [];
+                let totalScore = 0;
+                
+                for (let i = 0; i < tracks.length - 1; i++) {
+                    const lastTrack = bestPlaylist[bestPlaylist.length - 1];
+                    let bestTrack = remaining[0];
+                    let bestScoreResult = { score: -1, harmonic: '', explanation: '' };
+                    
+                    for (const track of remaining) {
+                        const scoreResult = calculateTransitionScore(lastTrack, track, i, tracks.length);
+                        if (scoreResult.score > bestScoreResult.score) {
+                            bestScoreResult = scoreResult;
+                            bestTrack = track;
+                        }
+                    }
+                    
+                    transitions.push({
+                        from: lastTrack.name,
+                        to: bestTrack.name,
+                        score: bestScoreResult.score,
+                        harmonic: bestScoreResult.harmonic,
+                        explanation: bestScoreResult.explanation
+                    });
+                    
+                    totalScore += bestScoreResult.score;
+                    bestPlaylist.push(bestTrack);
+                    remaining.splice(remaining.indexOf(bestTrack), 1);
+                }
+                
+                bestTotalScore = totalScore;
+                bestTransitions = transitions;
+            }
+
+            const avgScore = bestTransitions.length > 0 ? bestTotalScore / bestTransitions.length : 0;
+
+            return { 
+                tracks: bestPlaylist, 
+                totalScore: bestTotalScore, 
+                avgScore, 
+                transitions: bestTransitions 
+            };
+        }
+
+        async function generatePlaylist() {
+            const artistName = document.getElementById('artistInput').value.trim();
+            console.log('Generate playlist called with artist:', artistName);
+            
+            if (!artistName) {
+                showError('Please enter an artist name');
+                return;
+            }
+
+            hideError();
+            
+            // Show loading state
+            const button = event.target;
+            const originalContent = button.innerHTML;
+            button.innerHTML = '<div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin inline-block mr-2"></div>Analyzing...';
+            button.disabled = true;
+
+            try {
+                console.log('Attempting to fetch Spotify tracks for:', artistName);
+                // Try to use real Spotify API
+                const tracks = await fetchSpotifyTracks(artistName);
+                console.log('Got tracks from Spotify:', tracks.length);
+                console.log('Sample track:', tracks[0]);
+                const optimized = optimizePlaylist(tracks);
+                console.log('Optimized playlist:', optimized);
+                
+                displayPlaylist(optimized, artistName);
+                button.innerHTML = originalContent;
+                button.disabled = false;
+            } catch (error) {
+                console.error('Spotify API error:', error);
+                console.log('Falling back to demo data');
+                // Fallback to demo data
+                try {
+                    const tracks = getDemoTracks(artistName);
+                    console.log('Demo tracks:', tracks.length);
+                    const optimized = optimizePlaylist(tracks);
+                    console.log('Optimized demo playlist:', optimized);
+                    
+                    displayPlaylist(optimized, artistName);
+                    button.innerHTML = originalContent;
+                    button.disabled = false;
+                } catch (demoError) {
+                    console.error('Demo error:', demoError);
+                    showError('Failed to generate playlist. Please try again.');
+                    button.innerHTML = originalContent;
+                    button.disabled = false;
+                }
+            }
+        }
+
+        async function fetchSpotifyTracks(artistName) {
+            const response = await fetch(`/api/spotify/tracks?artist=${encodeURIComponent(artistName)}`);
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Failed to fetch Spotify tracks');
+            }
+            const data = await response.json();
+            console.log('Spotify API response:', data);
+            return data;
+        }
+
+        function displayPlaylist(optimized, artistName) {
+            // Store current playlist for export
+            currentPlaylist = optimized;
+            
+            // Update stats
+            document.getElementById('trackCount').textContent = optimized.tracks.length;
+            const displayAvgScore = Math.max(0, Math.min(1, optimized.avgScore || 0));
+            document.getElementById('avgScore').textContent = `${(displayAvgScore * 100).toFixed(0)}%`;
+            
+            const avgBPM = optimized.tracks.reduce((sum, track) => 
+                sum + (track.audio_features?.tempo || 0), 0) / optimized.tracks.length;
+            document.getElementById('avgBPM').textContent = Math.round(avgBPM);
+            
+            // Display playlist
+            const playlistDiv = document.getElementById('playlist');
+            playlistDiv.innerHTML = '';
+            
+            optimized.tracks.forEach((track, index) => {
+                const features = track.audio_features;
+                const transition = optimized.transitions[index - 1];
+                
+                const trackDiv = document.createElement('div');
+                trackDiv.className = 'flex items-center justify-between py-4 px-6 border-b border-white/5 track-item transition-colors';
+                trackDiv.innerHTML = `
+                    <div class="flex items-center gap-6 min-w-0">
+                        <span class="text-2xl font-light text-gray-500 w-8">${index + 1}</span>
+                        <div class="min-w-0">
+                            <h3 class="font-medium text-white text-lg truncate">${track.name}</h3>
+                            <p class="text-sm text-gray-500">${track.artist}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-8 text-sm">
+                        <div class="text-center w-16">
+                            <p class="font-medium text-white">${Math.round(features?.tempo || 0)}</p>
+                            <p class="text-gray-600 text-xs">BPM</p>
+                        </div>
+                        <div class="text-center w-16">
+                            <p class="font-medium text-white">${getKeyString(features?.key || 0, features?.mode || 1)}</p>
+                            <p class="text-gray-600 text-xs">Key</p>
+                        </div>
+                        <div class="text-center w-16">
+                            <p class="font-medium text-white">${(features?.energy || 0).toFixed(2)}</p>
+                            <p class="text-gray-600 text-xs">Energy</p>
+                        </div>
+                        ${transition ? `
+                        <div class="text-center w-20 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onclick="showTransitionExplanation('${transition.from}', '${transition.to}', '${transition.explanation}', ${transition.score})">
+                            <p class="font-medium text-gray-400 text-xs">${transition.explanation}</p>
+                            <p class="text-gray-600 text-xs">Why?</p>
+                        </div>
+                        <div class="flex gap-1">
+                            <button onclick="rateTransition(${index}, 'great')" class="p-1 hover:bg-green-500/20 rounded transition-colors" title="🔥 Great">🔥</button>
+                            <button onclick="rateTransition(${index}, 'bad')" class="p-1 hover:bg-red-500/20 rounded transition-colors" title="👎 Bad">👎</button>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+                playlistDiv.appendChild(trackDiv);
+                
+                // Add audio wave visualization between tracks
+                if (transition && index < optimized.tracks.length - 1) {
+                    const waveDiv = document.createElement('div');
+                    waveDiv.className = 'py-3 px-6';
+                    waveDiv.innerHTML = `<canvas id="wave-${index}" class="w-full h-12 rounded-lg"></canvas>`;
+                    playlistDiv.appendChild(waveDiv);
+                }
+            });
+            
+            // Show results first so canvas has dimensions
+            document.getElementById('sidebarResults').classList.remove('hidden');
+            document.getElementById('playlistResults').classList.remove('hidden');
+            
+            // Draw transition visualization after a small delay to ensure canvas is visible
+            setTimeout(() => {
+                drawTransitionVisualization(optimized);
+                drawAudioWaves(optimized);
+            }, 100);
+        }
+
+        function drawTransitionVisualization(optimized) {
+            const canvas = document.getElementById('transitionCanvas');
+            if (!canvas) {
+                console.error('Canvas element not found');
+                return;
+            }
+            
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+                console.error('Could not get canvas context');
+                return;
+            }
+            
+            console.log('Drawing transition visualization with', optimized.tracks.length, 'tracks');
+            
+            // Set canvas size with fallback
+            const rect = canvas.getBoundingClientRect();
+            const width = rect.width > 0 ? rect.width : 800;
+            const height = rect.height > 0 ? rect.height : 256;
+            
+            canvas.width = width * 2;
+            canvas.height = height * 2;
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.scale(2, 2);
+            
+            const padding = 40;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+            
+            console.log('Canvas dimensions:', width, height);
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw background (transparent to show CSS background)
+            // ctx.fillStyle = '#1f2937';
+            // ctx.fillRect(0, 0, width, height);
+            
+            const tracks = optimized.tracks;
+            const transitions = optimized.transitions;
+            const numPoints = tracks.length;
+            
+            if (numPoints < 2) {
+                console.log('Not enough tracks to draw visualization');
+                return;
+            }
+            
+            // Calculate data arrays
+            const energyData = tracks.map(t => t.audio_features?.energy || 0);
+            const bpmData = tracks.map(t => (t.audio_features?.tempo || 0) / 180); // Normalize to 0-1
+            const harmonicData = transitions.map(t => t.score);
+            const overallData = transitions.map(t => t.score);
+            
+            console.log('Data arrays:', { energyData, bpmData, harmonicData, overallData });
+            
+            // Draw grid lines
+            ctx.strokeStyle = '#374151';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padding + (chartHeight / 4) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(width - padding, y);
+                ctx.stroke();
+            }
+            
+            // Function to draw line
+            function drawLine(data, color, gradientStart, gradientEnd, lineWidth = 2) {
+                ctx.beginPath();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = lineWidth;
+                
+                const stepX = chartWidth / (data.length - 1);
+                
+                data.forEach((value, index) => {
+                    const x = padding + index * stepX;
+                    const y = padding + chartHeight - (value * chartHeight);
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                
+                ctx.stroke();
+                
+                // Draw gradient fill
+                ctx.lineTo(padding + chartWidth, padding + chartHeight);
+                ctx.lineTo(padding, padding + chartHeight);
+                ctx.closePath();
+                
+                const gradient = ctx.createLinearGradient(0, padding, 0, height - padding);
+                gradient.addColorStop(0, gradientStart);
+                gradient.addColorStop(1, gradientEnd);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+            }
+            
+            // Draw energy flow
+            drawLine(energyData, '#a855f7', 'rgba(168, 85, 247, 0.3)', 'rgba(168, 85, 247, 0.05)', 3);
+            
+            // Draw BPM
+            drawLine(bpmData, '#3b82f6', 'rgba(59, 130, 246, 0.3)', 'rgba(59, 130, 246, 0.05)', 2);
+            
+            // Draw harmonic scores
+            const harmonicStepX = chartWidth / (harmonicData.length - 1);
+            ctx.beginPath();
+            ctx.strokeStyle = '#22c55e';
+            ctx.lineWidth = 2;
+            harmonicData.forEach((value, index) => {
+                const x = padding + index * harmonicStepX;
+                const y = padding + chartHeight - (value * chartHeight);
+                if (index === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            // Draw overall scores
+            ctx.beginPath();
+            ctx.strokeStyle = '#f97316';
+            ctx.lineWidth = 3;
+            overallData.forEach((value, index) => {
+                const x = padding + index * harmonicStepX;
+                const y = padding + chartHeight - (value * chartHeight);
+                if (index === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            // Draw points
+            tracks.forEach((track, index) => {
+                const x = padding + (index * chartWidth / (tracks.length - 1));
+                const energy = track.audio_features?.energy || 0;
+                const y = padding + chartHeight - (energy * chartHeight);
+                
+                // Draw point
+                ctx.beginPath();
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#a855f7';
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Draw track number
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = '12px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${index + 1}`, x, height - 10);
+            });
+            
+            // Draw legend
+            const legendY = 20;
+            const legendItems = [
+                { color: '#a855f7', label: 'Energy' },
+                { color: '#3b82f6', label: 'BPM' },
+                { color: '#22c55e', label: 'Harmonic' },
+                { color: '#f97316', label: 'Overall' }
+            ];
+            
+            legendItems.forEach((item, index) => {
+                const x = padding + (index * 80);
+                ctx.beginPath();
+                ctx.arc(x, legendY, 5, 0, Math.PI * 2);
+                ctx.fillStyle = item.color;
+                ctx.fill();
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = '11px sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(item.label, x + 10, legendY + 4);
+            });
+            
+            console.log('Visualization drawn successfully');
+        }
+
+        function drawAudioWaves(optimized) {
+            const transitions = optimized.transitions;
+            
+            transitions.forEach((transition, index) => {
+                const canvas = document.getElementById(`wave-${index}`);
+                if (!canvas) return;
+                
+                const ctx = canvas.getContext('2d');
+                const rect = canvas.getBoundingClientRect();
+                
+                canvas.width = rect.width * 2;
+                canvas.height = rect.height * 2;
+                canvas.style.width = rect.width + 'px';
+                canvas.style.height = rect.height + 'px';
+                
+                ctx.scale(2, 2);
+                
+                const width = rect.width;
+                const height = rect.height;
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, width, height);
+                
+                // Create gradient based on transition score
+                const gradient = ctx.createLinearGradient(0, 0, width, 0);
+                if (transition.score > 0.8) {
+                    gradient.addColorStop(0, '#22c55e');
+                    gradient.addColorStop(1, '#10b981');
+                } else if (transition.score > 0.6) {
+                    gradient.addColorStop(0, '#eab308');
+                    gradient.addColorStop(1, '#f59e0b');
+                } else {
+                    gradient.addColorStop(0, '#ef4444');
+                    gradient.addColorStop(1, '#f97316');
+                }
+                
+                // Draw audio wave
+                ctx.beginPath();
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 2;
+                
+                const centerY = height / 2;
+                const amplitude = height / 3;
+                const frequency = 0.05;
+                const phase = index * 0.5;
+                
+                for (let x = 0; x < width; x++) {
+                    const y = centerY + Math.sin(x * frequency + phase) * amplitude * Math.sin(x / width * Math.PI);
+                    if (x === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                
+                ctx.stroke();
+                
+                // Add glow effect
+                ctx.shadowColor = gradient;
+                ctx.shadowBlur = 10;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+                
+                // Draw transition score indicator
+                ctx.fillStyle = gradient;
+                ctx.font = '10px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${(transition.score * 100).toFixed(0)}% transition`, width / 2, height - 5);
+            });
+        }
+
+        function showError(message) {
+            document.getElementById('error').classList.remove('hidden');
+            document.getElementById('errorMessage').textContent = message;
+        }
+
+        function hideError() {
+            document.getElementById('error').classList.add('hidden');
+        }
+
+        let currentPlaylist = null;
+        let currentMode = 'smoothest_transitions';
+
+        function setPlaylistMode(mode) {
+            currentMode = mode;
+            
+            // Update button styles
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                if (btn.dataset.mode === mode) {
+                    btn.classList.remove('bg-white/5', 'text-gray-300');
+                    btn.classList.add('bg-purple-600', 'text-white');
+                } else {
+                    btn.classList.add('bg-white/5', 'text-gray-300');
+                    btn.classList.remove('bg-purple-600', 'text-white');
+                }
+            });
+            
+            // Regenerate if playlist exists
+            if (currentPlaylist) {
+                generatePlaylist();
+            }
+        }
+
+        // Initialize default mode
+        document.addEventListener('DOMContentLoaded', () => {
+            setPlaylistMode('smoothest_transitions');
+        });
+
+        function generateFromPrompt() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            if (!prompt) {
+                showError('Please describe your vibe');
+                return;
+            }
+
+            // Parse prompt to determine mode
+            const lowerPrompt = prompt.toLowerCase();
+            
+            if (lowerPrompt.includes('hype') || lowerPrompt.includes('energy') || lowerPrompt.includes('build')) {
+                setPlaylistMode('hype_build');
+            } else if (lowerPrompt.includes('chill') || lowerPrompt.includes('relax') || lowerPrompt.includes('calm')) {
+                setPlaylistMode('chill_comedown');
+            } else if (lowerPrompt.includes('workout') || lowerPrompt.includes('gym') || lowerPrompt.includes('exercise')) {
+                setPlaylistMode('workout_flow');
+            } else if (lowerPrompt.includes('story') || lowerPrompt.includes('arc') || lowerPrompt.includes('emotional')) {
+                setPlaylistMode('sad_to_happy');
+            } else if (lowerPrompt.includes('club') || lowerPrompt.includes('dj') || lowerPrompt.includes('party')) {
+                setPlaylistMode('club_dj_set');
+            } else if (lowerPrompt.includes('deep') || lowerPrompt.includes('hidden') || lowerPrompt.includes('obscure')) {
+                setPlaylistMode('deep_cuts');
+            } else if (lowerPrompt.includes('popular') || lowerPrompt.includes('hits') || lowerPrompt.includes('familiar')) {
+                setPlaylistMode('no_skips');
+            } else {
+                setPlaylistMode('smoothest_transitions');
+            }
+
+            // Extract artist if mentioned
+            const artistMatch = prompt.match(/by\s+(\w+)/i) || prompt.match(/(\w+)\s+playlist/i);
+            if (artistMatch) {
+                document.getElementById('artistInput').value = artistMatch[1];
+                generatePlaylist();
+            } else {
+                // If no artist specified, ask for one
+                const artist = prompt('Enter an artist name for your playlist:');
+                if (artist) {
+                    document.getElementById('artistInput').value = artist;
+                    generatePlaylist();
+                }
+            }
+        }
+
+        function showTransitionExplanation(from, to, explanation, score) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-gray-900 border border-white/10 rounded-2xl p-8 max-w-md w-full mx-4">
+                    <h3 class="text-xl font-bold text-white mb-4">Why this transition works</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="flex-1">
+                                <p class="text-white font-medium">${from}</p>
+                            </div>
+                            <div class="text-purple-400">→</div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium">${to}</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-4">
+                            <p class="text-gray-300">${explanation}</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Transition Score:</span>
+                            <span class="text-2xl font-bold ${score > 0.8 ? 'text-green-400' : score > 0.6 ? 'text-yellow-400' : 'text-red-400'}">${(score * 100).toFixed(0)}%</span>
+                        </div>
+                    </div>
+                    <button onclick="this.closest('.fixed').remove()" class="mt-6 w-full py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors">
+                        Got it
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
+        }
+
+        function rateTransition(index, rating) {
+            if (!currentPlaylist || !currentPlaylist.transitions[index]) {
+                return;
+            }
+
+            const transition = currentPlaylist.transitions[index];
+            const feedback = {
+                from: transition.from,
+                to: transition.to,
+                rating: rating,
+                score: transition.score,
+                timestamp: Date.now(),
+            };
+
+            // Store in localStorage
+            const feedbackHistory = JSON.parse(localStorage.getItem('transitionFeedback') || '[]');
+            feedbackHistory.push(feedback);
+            localStorage.setItem('transitionFeedback', JSON.stringify(feedbackHistory));
+
+            // Show feedback
+            const message = rating === 'great' ? 'Thanks for the feedback! We\'ll use this to improve transitions.' : 'Thanks for the feedback! We\'ll work on better transitions.';
+            
+            // Simple toast notification
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-gray-900 border border-white/10 rounded-lg p-4 text-white text-sm z-50';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+
+            console.log('Transition feedback recorded:', feedback);
+        }
+
+        function exportToSpotify() {
+            if (!currentPlaylist || !currentPlaylist.tracks) {
+                showError('No playlist to export');
+                return;
+            }
+
+            // Check if user is authenticated
+            if (!isAuthenticated || !accessToken) {
+                alert('Please connect to Spotify first to create a playlist automatically.');
+                spotifyLogin();
+                return;
+            }
+
+            // Extract track URIs from the playlist
+            const trackUris = currentPlaylist.tracks
+                .map(track => track.uri)
+                .filter(uri => uri); // Filter out undefined URIs
+
+            if (trackUris.length === 0) {
+                alert('No valid Spotify track URIs found. The tracks may not be from Spotify.');
+                return;
+            }
+
+            // Call the API to create playlist
+            fetch('/api/spotify/create-playlist', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: `Nahtlos Playlist - ${new Date().toLocaleDateString()}`,
+                    description: 'AI-optimized playlist created with Nahtlos',
+                    trackUris: trackUris,
+                }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    if (data.tracksAdded) {
+                        alert(`Playlist created successfully!\n\nName: ${data.name}\n\nOpening in Spotify...`);
+                    } else {
+                        alert(`Playlist created successfully!\n\nName: ${data.name}\n\nNote: Tracks could not be added automatically due to permission limitations. Please add them manually in Spotify.\n\nOpening in Spotify...`);
+                    }
+                    window.open(data.playlistUrl, '_blank');
+                } else {
+                    throw new Error(data.error || 'Failed to create playlist');
+                }
+            })
+            .catch(error => {
+                console.error('Export error:', error);
+                alert(`Failed to create playlist: ${error.message}\n\nFalling back to manual search...`);
+                
+                // Fallback to manual search
+                const query = encodeURIComponent(currentPlaylist.tracks[0].name + ' ' + currentPlaylist.tracks[0].artist);
+                window.open(`https://open.spotify.com/search/${query}`, '_blank');
+            });
+        }
+
+        function exportToAppleMusic() {
+            if (!currentPlaylist || !currentPlaylist.tracks) {
+                showError('No playlist to export');
+                return;
+            }
+
+            // Create Apple Music search URLs for each track
+            const searchUrls = currentPlaylist.tracks.map(track => {
+                const query = encodeURIComponent(`${track.name} ${track.artist}`);
+                return `https://music.apple.com/search?term=${query}`;
+            });
+
+            // Open first track in Apple Music
+            window.open(searchUrls[0], '_blank');
+            
+            // Show instructions
+            alert('Apple Music export: Opening search for each track. You\'ll need to manually add them to a playlist.');
+        }
+    </script>
+</body>
+</html>
